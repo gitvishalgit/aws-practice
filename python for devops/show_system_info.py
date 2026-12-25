@@ -1,0 +1,2 @@
+from test_system.systems_utils import get_system_details
+get_system_details()

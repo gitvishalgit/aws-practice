@@ -1,0 +1,19 @@
+kind: Deployment
+apiVersion: app/v1
+metadata:
+  name: mydeployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      name: Deployment
+  template:
+    metadata: 
+      name: testpod
+      labels:
+        name: Deployment
+    spec:
+      container:
+        - name: c00
+          image: ubuntu
+          command: ["/bin/bash","-c","while true; do echo hello vishal; sleep 5; done"]
