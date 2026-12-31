@@ -1,0 +1,25 @@
+# Ignore all .tf files in day1 and day2 (or replace *.tf with a specific filename like secrets.tf)
+terraform practice/day1/*.tf
+terraform practice/day2/*.tf
+terraform practice/day3/*.tf
+# Ignore credential and variable value files in day1 and day2
+terraform practice/day1/*.tfvars
+terraform practice/day1/*.tfvars.json
+terraform practice/day1/*credentials*
+terraform practice/day1/*.pem
+terraform practice/day1/*.key
+terraform practice/day1/.terraform.lock.hcl
+
+terraform practice/day2/*.tfvars
+terraform practice/day2/*.tfvars.json
+terraform practice/day2/*credentials*
+terraform practice/day2/*.pem
+terraform practice/day2/*.key
+terraform practice/day2/.terraform.lock.hcl
+
+terraform practice/day3/*.tfvars
+terraform practice/day3/*.tfvars.json
+terraform practice/day3/*credentials*
+terraform practice/day3/*.pem
+terraform practice/day3/*.key
+terraform practice/day3/.terraform.lock.hcl
