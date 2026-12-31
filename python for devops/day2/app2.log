@@ -1,0 +1,100 @@
+2026-12-28 10:00:01.102 [INFO] [auth-service] Starting authentication service v2.4.1
+2026-12-28 10:00:01.245 [DEBUG] [auth-service] Loading configuration from /etc/app/config.yaml
+2026-12-28 10:00:01.510 [INFO] [db-pool] Initialized PostgreSQL connection pool (min=5, max=20)
+2026-12-28 10:00:02.004 [DEBUG] [cache-manager] Connecting to Redis cluster at 10.0.1.14:6379
+2026-12-28 10:00:02.118 [INFO] [cache-manager] Redis connection established successfully
+2026-12-28 10:00:03.412 [INFO] [api-gateway] Listening for incoming HTTP requests on port 8080
+2026-12-28 10:00:05.890 [DEBUG] [api-gateway] GET /api/v1/health - 200 OK (4ms)
+2026-12-28 10:00:08.120 [INFO] [user-service] User login attempt: user_id=48291, ip=192.168.1.45
+2026-12-28 10:00:08.340 [DEBUG] [auth-service] Validating JWT signature for session_id=sess_99a8b7
+2026-12-28 10:00:08.405 [INFO] [user-service] User authenticated successfully: user_id=48291
+2026-12-28 10:00:12.671 [WARNING] [cache-manager] Cache miss for key: user_profile_48291
+2026-12-28 10:00:12.715 [DEBUG] [db-pool] Executing query: SELECT * FROM profiles WHERE user_id = 48291
+2026-12-28 10:00:14.009 [INFO] [order-service] New order created: order_id=ORD-1001, amount=$149.99
+2026-12-28 10:00:15.332 [DEBUG] [payment-worker] Dispatching payment event to Kafka topic: payments.pending
+2026-12-28 10:00:16.901 [WARNING] [payment-worker] Payment gateway latency high: 1420ms (threshold: 1000ms)
+2026-12-28 10:00:18.110 [INFO] [payment-worker] Payment processed: order_id=ORD-1001, txn_id=TXN-883920
+2026-12-28 10:00:21.445 [DEBUG] [notification-service] Rendering email template: order_confirmation_v2
+2026-12-28 10:00:22.019 [ERROR] [notification-service] Failed to send email to user_id=48291: SMTP connection timeout
+2026-12-28 10:00:22.025 [INFO] [notification-service] Queued email retry #1 for order_id=ORD-1001
+2026-12-28 10:00:25.600 [DEBUG] [api-gateway] POST /api/v1/cart/items - 201 Created (18ms)
+2026-12-28 10:00:27.812 [INFO] [inventory-service] Reserved 2 units of SKU-9042 for cart_id=CRT-552
+2026-12-28 10:00:30.104 [WARNING] [inventory-service] Low stock alert: SKU-9042 remaining quantity is 4
+2026-12-28 10:00:33.519 [DEBUG] [scheduler] Running periodic cleanup job: expired_sessions
+2026-12-28 10:00:34.112 [INFO] [scheduler] Purged 142 expired sessions from Redis
+2026-12-28 10:00:38.920 [ERROR] [api-gateway] POST /api/v1/checkout - 400 Bad Request: Missing shipping_address field
+2026-12-28 10:00:41.005 [DEBUG] [api-gateway] GET /api/v1/products?category=electronics - 200 OK (32ms)
+2026-12-28 10:00:44.780 [INFO] [search-indexer] Indexed 25 new product documents into Elasticsearch
+2026-12-28 10:00:47.310 [WARNING] [search-indexer] Elasticsearch heap memory usage at 78%
+2026-12-28 10:00:50.119 [DEBUG] [auth-service] Token refresh requested: user_id=10934
+2026-12-28 10:00:50.201 [ERROR] [auth-service] Invalid refresh token provided for user_id=10934 (token expired)
+2026-12-28 10:00:53.664 [INFO] [notification-service] Email retry #1 succeeded for order_id=ORD-1001
+2026-12-28 10:00:56.890 [DEBUG] [db-pool] Active connections: 12/20, Idle: 8
+2026-12-28 10:01:00.002 [INFO] [metrics-exporter] Scraped 412 Prometheus metrics in 14ms
+2026-12-28 10:01:02.415 [WARNING] [db-pool] Slow query detected (2310ms): SELECT * FROM orders WHERE status = 'PENDING'
+2026-12-28 10:01:05.778 [DEBUG] [api-gateway] GET /api/v1/health - 200 OK (3ms)
+2026-12-28 10:01:09.120 [INFO] [order-service] New order created: order_id=ORD-1002, amount=$89.50
+2026-12-28 10:01:11.450 [ERROR] [payment-worker] Payment declined for order_id=ORD-1002: Insufficient funds (code=51)
+2026-12-28 10:01:11.462 [INFO] [order-service] Order status updated: order_id=ORD-1002 -> PAYMENT_FAILED
+2026-12-28 10:01:14.900 [DEBUG] [inventory-service] Released 1 unit of SKU-3310 back to available pool
+2026-12-28 10:01:18.234 [WARNING] [rate-limiter] Client IP 203.0.113.88 approaching rate limit (95/100 req/min)
+2026-12-28 10:01:20.012 [ERROR] [rate-limiter] Rate limit exceeded for IP 203.0.113.88 - returning 429 Too Many Requests
+2026-12-28 10:01:23.551 [DEBUG] [cache-manager] Evicting LRU keys from namespace: product_catalog
+2026-12-28 10:01:26.819 [INFO] [shipping-service] Generated tracking label: carrier=FedEx, tracking=784920194821
+2026-12-28 10:01:29.402 [CRITICAL] [db-pool] Primary database connection lost: Connection refused (10.0.2.10:5432)
+2026-12-28 10:01:29.415 [ERROR] [order-service] Failed to persist order ORD-1003: DatabaseUnavailableException
+2026-12-28 10:01:30.001 [WARNING] [db-pool] Attempting failover to read-replica 10.0.2.11:5432
+2026-12-28 10:01:31.220 [INFO] [db-pool] Failover successful: connected to standby node 10.0.2.11:5432
+2026-12-28 10:01:33.710 [DEBUG] [api-gateway] GET /api/v1/orders/ORD-1001 - 200 OK (21ms)
+2026-12-28 10:01:36.115 [INFO] [user-service] Password reset requested for email=j.doe@example.com
+2026-12-28 10:01:38.940 [DEBUG] [auth-service] Generated 6-digit OTP for user_id=77412
+2026-12-28 10:01:41.305 [WARNING] [disk-monitor] Disk usage on /var/log exceeded 85% (42.5GB / 50GB)
+2026-12-28 10:01:44.008 [INFO] [log-rotator] Compressing archived log file: app-2026-12-27.log.gz
+2026-12-28 10:01:47.612 [DEBUG] [webhook-dispatcher] Sending payload to https://example.com
+2026-12-28 10:01:49.885 [ERROR] [webhook-dispatcher] Webhook delivery failed: HTTP 502 Bad Gateway
+2026-12-28 10:01:52.104 [INFO] [webhook-dispatcher] Scheduled exponential backoff retry in 30s
+2026-12-28 10:01:55.430 [DEBUG] [api-gateway] DELETE /api/v1/cart/items/882 - 204 No Content (9ms)
+2026-12-28 10:01:58.719 [INFO] [user-service] User profile updated: user_id=31904
+2026-12-28 10:02:01.005 [WARNING] [memory-monitor] Container memory usage at 82% (1.64GB / 2.00GB)
+2026-12-28 10:02:04.331 [DEBUG] [scheduler] Triggering batch job: daily_sales_aggregation
+2026-12-28 10:02:07.892 [INFO] [analytics-worker] Processed 1,450 events from stream: user_clicks
+2026-12-28 10:02:10.118 [ERROR] [analytics-worker] Malformed JSON payload at offset 49201: Unexpected token '}'
+2026-12-28 10:02:10.125 [WARNING] [analytics-worker] Sent malformed event to dead-letter queue: dlq.user_clicks
+2026-12-28 10:02:13.500 [DEBUG] [api-gateway] GET /api/v1/health - 200 OK (4ms)
+2026-12-28 10:02:16.904 [INFO] [order-service] New order created: order_id=ORD-1004, amount=$312.00
+2026-12-28 10:02:18.221 [DEBUG] [fraud-detection] Scoring transaction for order_id=ORD-1004 (score=0.12)
+2026-12-28 10:02:19.005 [INFO] [payment-worker] Payment processed: order_id=ORD-1004, txn_id=TXN-883995
+2026-12-28 10:02:22.418 [CRITICAL] [security-monitor] Multiple failed SSH root login attempts detected from 198.51.100.77
+2026-12-28 10:02:22.450 [INFO] [firewall-agent] Blocked IP 198.51.100.77 via iptables rule #409
+2026-12-28 10:02:25.780 [DEBUG] [cache-manager] Cache hit ratio over last 5m: 91.4%
+2026-12-28 10:02:28.112 [WARNING] [tls-checker] SSL certificate for api.staging.internal expires in 7 days
+2026-12-28 10:02:31.640 [INFO] [catalog-service] Price updated for SKU-7721: $45.00 -> $39.99
+2026-12-28 10:02:34.902 [DEBUG] [search-indexer] Syncing price update for SKU-7721
+2026-12-28 10:02:37.215 [ERROR] [file-storage] Failed to upload invoice PDF to S3 bucket: AccessDenied (403)
+2026-12-28 10:02:37.229 [WARNING] [file-storage] Falling back to local temporary storage: /tmp/invoices/ORD-1004.pdf
+2026-12-28 10:02:40.550 [INFO] [audit-logger] Admin user_id=1001 exported compliance report_2026_Q4.csv
+2026-12-28 10:02:43.810 [DEBUG] [api-gateway] PUT /api/v1/users/31904/preferences - 200 OK (15ms)
+2026-12-28 10:02:46.129 [INFO] [notification-service] Push notification sent to device_token=fcm_99281a
+2026-12-28 10:02:49.440 [WARNING] [queue-consumer] Consumer lag on topic orders.events reached 1,250 messages
+2026-12-28 10:02:52.003 [INFO] [autoscaler] Scaling up worker group payment-worker: 2 -> 4 replicas
+2026-12-28 10:02:55.318 [DEBUG] [kubernetes-agent] Pod payment-worker-7d9f8b-xk2lp scheduled on node-03
+2026-12-28 10:02:58.774 [INFO] [kubernetes-agent] Pod payment-worker-7d9f8b-xk2lp status: Running
+2026-12-28 10:03:01.109 [ERROR] [third-party-api] GeoIP lookup service returned HTTP 503 Service Unavailable
+2026-12-28 10:03:01.115 [DEBUG] [third-party-api] Using default country code: US
+2026-12-28 10:03:04.590 [INFO] [order-service] Order delivered: order_id=ORD-0988
+2026-12-28 10:03:07.821 [WARNING] [cpu-monitor] CPU load average high on node-02: 4.85 (4 cores)
+2026-12-28 10:03:10.405 [DEBUG] [gc-monitor] JVM garbage collection completed in 48ms (freed 210MB)
+2026-12-28 10:03:13.912 [INFO] [billing-service] Generated monthly subscription invoices: count=320
+2026-12-28 10:03:16.228 [ERROR] [billing-service] Tax calculation timeout for customer_id=66120
+2026-12-28 10:03:19.501 [CRITICAL] [queue-broker] RabbitMQ disk free space below watermark (48MB remaining)
+2026-12-28 10:03:19.512 [WARNING] [queue-broker] Publishers blocked until disk space is freed
+2026-12-28 10:03:22.840 [INFO] [ops-remediation] Cleared stale unacknowledged messages in queue: temp.exports
+2026-12-28 10:03:25.110 [INFO] [queue-broker] RabbitMQ disk space recovered (2.4GB free); unblocking publishers
+2026-12-28 10:03:28.445 [DEBUG] [api-gateway] GET /api/v1/health - 200 OK (3ms)
+2026-12-28 10:03:31.702 [INFO] [user-service] User logout: user_id=48291
+2026-12-28 10:03:34.918 [DEBUG] [auth-service] Invalidated session_id=sess_99a8b7 in Redis
+2026-12-28 10:03:38.205 [WARNING] [api-gateway] Deprecated endpoint accessed: GET /api/v0/status from 10.0.5.22
+2026-12-28 10:03:41.610 [INFO] [backup-agent] Incremental database backup completed: backup_20261228_1003.sql.gz
+2026-12-28 10:03:44.889 [DEBUG] [backup-agent] Verified backup checksum: sha256:9f86d081884c7d659a2feaa0c55ad015
+2026-12-28 10:03:48.120 [ERROR] [cdn-purger] Failed to purge cache path /assets/main.js: Invalid API key
+2026-12-28 10:03:51.500 [INFO] [metrics-exporter] Scraped 418 Prometheus metrics in 12ms

@@ -1,0 +1,29 @@
+2026-12-28 10:00:33.519 [DEBUG] [scheduler] Running periodic cleanup job: expired_sessions
+2026-12-28 10:00:34.112 [INFO] [scheduler] Purged 142 expired sessions from Redis
+2026-12-28 10:00:38.920 [ERROR] [api-gateway] POST /api/v1/checkout - 400 Bad Request: Missing shipping_address field
+2026-12-28 10:00:41.005 [DEBUG] [api-gateway] GET /api/v1/products?category=electronics - 200 OK (32ms)
+2026-12-28 10:00:44.780 [INFO] [search-indexer] Indexed 25 new product documents into Elasticsearch
+2026-12-28 10:00:47.310 [WARNING] [search-indexer] Elasticsearch heap memory usage at 78%
+2026-12-28 10:00:50.119 [DEBUG] [auth-service] Token refresh requested: user_id=10934
+2026-12-28 10:00:50.201 [ERROR] [auth-service] Invalid refresh token provided for user_id=10934 (token expired)
+2026-12-28 10:00:53.664 [INFO] [notification-service] Email retry #1 succeeded for order_id=ORD-1001
+2026-12-28 10:00:56.890 [DEBUG] [db-pool] Active connections: 12/20, Idle: 8
+2026-12-28 10:01:00.002 [INFO] [metrics-exporter] Scraped 412 Prometheus metrics in 14ms
+2026-12-28 10:01:02.415 [WARNING] [db-pool] Slow query detected (2310ms): SELECT * FROM orders WHERE status = 'PENDING'
+2026-12-28 10:01:05.778 [DEBUG] [api-gateway] GET /api/v1/health - 200 OK (3ms)
+2026-12-28 10:01:09.120 [INFO] [order-service] New order created: order_id=ORD-1002, amount=$89.50
+2026-12-28 10:01:11.450 [ERROR] [payment-worker] Payment declined for order_id=ORD-1002: Insufficient funds (code=51)
+2026-12-28 10:01:11.462 [INFO] [order-service] Order status updated: order_id=ORD-1002 -> PAYMENT_FAILED
+2026-12-28 10:01:14.900 [DEBUG] [inventory-service] Released 1 unit of SKU-3310 back to available pool
+2026-12-28 10:01:18.234 [WARNING] [rate-limiter] Client IP 203.0.113.88 approaching rate limit (95/100 req/min)
+2026-12-28 10:01:20.012 [ERROR] [rate-limiter] Rate limit exceeded for IP 203.0.113.88 - returning 429 Too Many Requests
+2026-12-28 10:01:23.551 [DEBUG] [cache-manager] Evicting LRU keys from namespace: product_catalog
+2026-12-28 10:01:26.819 [INFO] [shipping-service] Generated tracking label: carrier=FedEx, tracking=784920194821
+2026-12-28 10:01:29.402 [CRITICAL] [db-pool] Primary database connection lost: Connection refused (10.0.2.10:5432)
+2026-12-28 10:01:29.415 [ERROR] [order-service] Failed to persist order ORD-1003: DatabaseUnavailableException
+2026-12-28 10:01:30.001 [WARNING] [db-pool] Attempting failover to read-replica 10.0.2.11:5432
+2026-12-28 10:01:31.220 [INFO] [db-pool] Failover successful: connected to standby node 10.0.2.11:5432
+2026-12-28 10:01:33.710 [DEBUG] [api-gateway] GET /api/v1/orders/ORD-1001 - 200 OK (21ms)
+2026-12-28 10:01:36.115 [INFO] [user-service] Password reset requested for email=j.doe@example.com
+2026-12-28 10:01:38.940 [DEBUG] [auth-service] Generated 6-digit OTP for user_id=77412
+2026-12-28 10:01:41.305 [WARNING] [disk-monitor] Disk usage on /var/log exceeded 85% (42.5GB / 50GB)

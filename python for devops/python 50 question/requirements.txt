@@ -1,0 +1,5 @@
+psutil
+boto3
+requests
+fastapi
+uvicorn[standard]

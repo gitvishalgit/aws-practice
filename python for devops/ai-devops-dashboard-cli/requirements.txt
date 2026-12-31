@@ -1,0 +1,13 @@
+
+langchain
+langchain-ollama
+python-dotenv
+boto3
+kubernetes
+requests
+fastapi
+uvicorn[standard]
+langgraph
+psutil
+rich
+python-dotenv

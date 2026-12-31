@@ -1,0 +1,22 @@
+2026-12-28 10:00:01.102 [INFO] [auth-service] Starting authentication service v2.4.1
+2026-12-28 10:00:01.245 [DEBUG] [auth-service] Loading configuration from /etc/app/config.yaml
+2026-12-28 10:00:01.510 [INFO] [db-pool] Initialized PostgreSQL connection pool (min=5, max=20)
+2026-12-28 10:00:02.004 [DEBUG] [cache-manager] Connecting to Redis cluster at 10.0.1.14:6379
+2026-12-28 10:00:02.118 [INFO] [cache-manager] Redis connection established successfully
+2026-12-28 10:00:03.412 [INFO] [api-gateway] Listening for incoming HTTP requests on port 8080
+2026-12-28 10:00:05.890 [DEBUG] [api-gateway] GET /api/v1/health - 200 OK (4ms)
+2026-12-28 10:00:08.120 [INFO] [user-service] User login attempt: user_id=48291, ip=192.168.1.45
+2026-12-28 10:00:08.340 [DEBUG] [auth-service] Validating JWT signature for session_id=sess_99a8b7
+2026-12-28 10:00:08.405 [INFO] [user-service] User authenticated successfully: user_id=48291
+2026-12-28 10:00:12.671 [WARNING] [cache-manager] Cache miss for key: user_profile_48291
+2026-12-28 10:00:12.715 [DEBUG] [db-pool] Executing query: SELECT * FROM profiles WHERE user_id = 48291
+2026-12-28 10:00:14.009 [INFO] [order-service] New order created: order_id=ORD-1001, amount=$149.99
+2026-12-28 10:00:15.332 [DEBUG] [payment-worker] Dispatching payment event to Kafka topic: payments.pending
+2026-12-28 10:00:16.901 [WARNING] [payment-worker] Payment gateway latency high: 1420ms (threshold: 1000ms)
+2026-12-28 10:00:18.110 [INFO] [payment-worker] Payment processed: order_id=ORD-1001, txn_id=TXN-883920
+2026-12-28 10:00:21.445 [DEBUG] [notification-service] Rendering email template: order_confirmation_v2
+2026-12-28 10:00:22.019 [ERROR] [notification-service] Failed to send email to user_id=48291: SMTP connection timeout
+2026-12-28 10:00:22.025 [INFO] [notification-service] Queued email retry #1 for order_id=ORD-1001
+2026-12-28 10:00:25.600 [DEBUG] [api-gateway] POST /api/v1/cart/items - 201 Created (18ms)
+2026-12-28 10:00:27.812 [INFO] [inventory-service] Reserved 2 units of SKU-9042 for cart_id=CRT-552
+2026-12-28 10:00:30.104 [WARNING] [inventory-service] Low stock alert: SKU-9042 remaining quantity is 4
